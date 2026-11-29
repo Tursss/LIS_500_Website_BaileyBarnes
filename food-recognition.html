@@ -121,17 +121,44 @@
     }
 
     // run the webcam image through the image model
-    async function predict() {
-        const prediction = await model.predict(webcam.canvas);
+    
+async function predict() {
+    const prediction = await model.predict(webcam.canvas);
 
-        for (let i = 0; i < maxPredictions; i++) {
-            const classPrediction =
-                prediction[i].className + ": " +
-                prediction[i].probability.toFixed(2);
+    // Display confidence percentages
+    for (let i = 0; i < maxPredictions; i++) {
+        const classPrediction =
+            prediction[i].className + ": " +
+            (prediction[i].probability * 100).toFixed(1) + "%";
 
-            labelContainer.childNodes[i].innerHTML = classPrediction;
-        }
+        labelContainer.childNodes[i].textContent = classPrediction;
     }
+
+    // Find the prediction with the highest confidence
+    const bestPrediction = prediction.reduce((best, current) =>
+        current.probability > best.probability ? current : best
+    );
+
+    const fruitImage = document.getElementById("fruit-image");
+    const fruitName = bestPrediction.className.toLowerCase();
+
+    // Display the corresponding fruit image
+    let imageHTML = "";
+
+    if (bestPrediction.probability < 0.80) {
+        imageHTML = "<p>Unsure. Try repositioning your fruit.</p>";
+    } else if (fruitName === "apple" || fruitName === "apples") {
+        imageHTML = '<img src="Assets/AppleGraphic.png" alt="Apple">';
+    } else if (fruitName === "banana" || fruitName === "bananas") {
+        imageHTML = '<img src="Assets/BananaGraphic.png" alt="Banana">';
+    }
+
+    // Only update when the displayed result changes
+    if (fruitImage.innerHTML !== imageHTML) {
+        fruitImage.innerHTML = imageHTML;
+    }
+}
+
   </script>
 
 </body>
