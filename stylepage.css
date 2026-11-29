@@ -295,4 +295,36 @@ nav ul li a:hover {
   .food-analysis {
     min-height: 350px;
   }
+
+/* Food Recognition Prediction Image */
+
+#fruit-image {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 180px;
+    margin-top: 20px;
 }
+
+#fruit-image img {
+    width: 180px;
+    height: 180px;
+    object-fit: contain;
+    animation: fruitFadeIn 0.4s ease-in-out;
+}
+
+#label-container {
+    text-align: center;
+    font-size: 18px;
+    font-weight: bold;
+    line-height: 1.8;
+    margin-top: 15px;
+}
+
+@keyframes fruitFadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+}
+
+
