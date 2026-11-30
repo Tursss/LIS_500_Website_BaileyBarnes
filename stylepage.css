@@ -420,6 +420,7 @@ nav ul li a:hover {
         padding: 20px;
     }
 
+}
   
 /* How-to Instructions */
 
@@ -494,6 +495,4 @@ nav ul li a:hover {
 .food-page .food-resources a:visited {
     color: #0000EE;
     text-decoration: underline;
-}
-
 }
