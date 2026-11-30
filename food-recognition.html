@@ -65,13 +65,6 @@
         </div>
       </section>
 
-      <section class="food-analysis">
-        <h3>Project Analysis</h3>
-        <p>
-          Analysis and observations will be added here.
-        </p>
-      </section>
-
       <section class="food-resources">
           <h3>Project Resources</h3>
       
@@ -99,8 +92,77 @@
     </div>
 
   </div>
+ 
+      <section class="food-analysis">
+      
+          <h2>Project Analysis</h2>
+      
+          <h3>Introduction and Project Motivation</h3>
+      
+          <p>The objective of this project was to develop a usable machine learning algorithm that others could interact with on our website, fulfilling both the HTML and CSS learning components of this course while providing an opportunity to apply our conceptual understanding of algorithms and bias to a real project.</p>
+      
+          <p>For this project, I chose to create an apple-versus-banana visual identifier that works with both physical fruits and digital images. Food is a staple in each of our lives, making it a relatable way to demonstrate the capabilities of machine learning and the inherent flaws these systems may present.</p>
+      
+          <h3>Data Collection and Methodology</h3>
+      
+          <p>I collected 50 images of apples and 50 images of bananas that I purchased from grocery stores. I bought two apples of the same variety, Honeycrisp, and for the bananas, I used a regular banana that I had in the refrigerator and a fresh baby banana.</p>
+      
+          <p>I took pictures from various angles and in as many positions as possible. I also aimed to minimize background interference by using a white book or a cutting board as the background for the images so that other visual elements would not confound the results.</p>
+      
+          <p>I took the photographs using my iPhone. When transferring them to my computer to complete the project, I converted the image files from HEIC to JPEG so that I could upload them to the training model interface. Variability was important to me because I wanted to capture as many angles and visual representations of the fruits as possible while retaining sufficient image quality.</p>
+      
+          <p>The images used can be accessed through the training dataset link at the bottom of this page.</p>
+      
+          <p>Using Teachable Machine, I uploaded 50 images of apples to a class labeled "Apples" and 50 images of bananas to a class labeled "Bananas." I then trained the model, tested its functionality using the preview feature, and exported the model for integration into the website.</p>
+      
+          <h3>Model Testing and Observations</h3>
+      
+          <p>I believe testing the model is the most important part of this process.</p>
+      
+          <p>One of the limitations of this model is that there is no "No Fruit" option. Creating a third classification would have required collecting a broad range of images representing objects that belong to neither category. Considering the scope of the project, I decided to proceed without that option.</p>
+      
+          <p>However, when a person is in the frame, the model may classify them as one of the two fruits, which is obviously incorrect. I found it interesting how the model attempted to classify a human within a system intended to identify fruits. For example, when I am in the frame, particularly when turned to the side, the model consistently identifies me as a banana. This raises questions about which visual characteristics the model associates with each fruit and how it applies those associations to unrelated objects.</p>
+      
+          <p>The model does, however, work in various lighting conditions. I tested it under different lighting settings and with the fruits positioned in different ways, and these tests were successful. Additionally, I tested static images of both fruit categories displayed on my phone, and the model successfully identified them.</p>
+      
+          <p>Interestingly, I observed relatively few misclassifications when evaluating objects that actually belonged to the two categories on which the model was trained.</p>
+      
+          <h3>Technical Bias and Limitations</h3>
+      
+          <p>Technical bias is a challenge that must be addressed whenever creating a program that will be used by people or has the potential to affect their lives and livelihoods. In this project, I attempted to account for technical bias through various methods at each stage of implementation. However, there are several areas where I could have done more to mitigate its effects.</p>
+      
+          <p>I used more than one physical specimen for each classification, but there could have been greater variability in the types of fruits I presented. Similar to how I used two different types of bananas, I could have used three different varieties of each fruit, resulting in six distinct fruit varieties overall. Although I introduced variability in the photographs through background, positioning, and lighting, the diversity of the physical specimens themselves was limited.</p>
+      
+          <p>Another limitation of the model is that it is a binary classifier. It does not have a "No Fruit" option as currently constructed. Consequently, when I hold up a lemon or another fruit or vegetable with a spherical shape, the model may classify it as an apple.</p>
+      
+          <p>The application assumes that users will only present one of the two fruits because of the algorithm's description and intended purpose. However, this assumption does not prevent users from presenting unrelated objects. I believe these two limitations—the lack of diversity within the physical specimens and the restriction to two classification categories—make the model less reliable when used in unfamiliar settings.</p>
+      
+          <h3>Connections to Course Literature</h3>
+      
+          <p>I believe that using the final project to build a relatively simple system allows for a clear demonstration of how the information systems we develop can be shaped by our assumptions, biases, and technical limitations. As developers, it is our responsibility to remain conscious of this reality.</p>
+      
+          <p>In <em>Unmasking AI</em> (2023), Joy Buolamwini introduces the concept of the coded gaze, illustrating how discrimination and exclusion can become embedded within technological systems. It is important to recognize that a system may work well for its developer without necessarily functioning equally well for everyone else.</p>
+      
+          <p>Even though I had no intention of limiting the capabilities of end users in this project, certain limitations were introduced through my design decisions and available resources. I attempted to account for other people's circumstances, such as differences in their backgrounds and the lighting conditions under which they might use the application.</p>
+      
+          <p>Buolamwini's discussion of how convenience in data collection can come at the expense of representation particularly resonated with me. This became apparent when I considered how I attempted to obtain different variations of each fruit but was ultimately limited in the diversity of specimens I could collect. Consequently, a user's fruit that is not visually similar to those represented in my training dataset could be more difficult for the model to recognize.</p>
+      
+          <p>Extrapolating this idea beyond simple fruit recognition, we can consider how the training data used to classify individuals may affect their real-life outcomes, particularly in applications involving surveillance, social credit systems, or other forms of algorithmic evaluation. Although the consequences of misclassifying fruit are relatively insignificant, similar limitations in higher-stakes systems can have substantial consequences for individuals and communities.</p>
+      
+          <p>I also believe Judy Wajcman's <em>Feminist Theories of Technology</em> (2010), through its discussion of the social shaping of technology, provides another relevant perspective. My model's inability to recognize an orange is not necessarily a limitation of machine learning as a technology. Rather, it is a consequence of my decision as a developer to restrict the model to two categories.</p>
+      
+          <p>Furthermore, the composition of my training dataset was influenced by the economic and situational constraints surrounding my ability to obtain multiple specimens of each fruit. This demonstrates how the circumstances of a developer can shape the capabilities and limitations of the technology they create.</p>
+      
+          <h3>Conclusion and Reflection</h3>
+      
+          <p>Throughout this course, we have explored the implications of technical bias, how societal constructs and limitations within industries can affect marginalized communities—both those working within these industries and those impacted by their technologies—and the responsibilities inherent in being a developer of these systems.</p>
+      
+          <p>This assignment, in particular, provided a more concrete understanding of these concepts through the experience of building a system ourselves. I now have a greater understanding of how bias can become embedded within information systems through limitations in available tools, resources, and the individual circumstances of the developer. I also have a greater appreciation for the responsibility that comes with developing these systems and the importance of accounting for diverse users, circumstances, and use cases to ensure that the technologies we create are inclusive and accessible.</p>
+      
+      </section>
 
 </main>
+  
   <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@latest/dist/tf.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@latest/dist/teachablemachine-image.min.js"></script>
 
