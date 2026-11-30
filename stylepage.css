@@ -365,5 +365,113 @@ nav ul li a:hover {
         padding: 20px;
         margin: 20px auto;
     }
+
+/* Food Recognition - Final Design Updates */
+
+/* Consistent content blocks */
+.food-page .food-intro,
+.food-page .food-classifier,
+.food-page .food-video,
+.food-page .food-resources,
+.food-page .food-analysis {
+    background-color: #cce3de;
+    border: 1px solid #dddddd;
+    border-radius: 6px;
+    padding: 25px;
+    box-sizing: border-box;
+}
+
+/* Spacing between content blocks */
+.food-page .food-intro {
+    margin-bottom: 30px;
+    min-height: auto;
+    gap: 15px;
+}
+
+.food-page .food-layout {
+    gap: 30px;
+    margin-bottom: 30px;
+    align-items: start;
+}
+
+.food-page .food-right-column {
+    gap: 30px;
+}
+
+/* Project Resources block */
+.food-page .food-resources {
+    margin: 0;
+    text-align: left;
+}
+
+.food-page .food-resources h3 {
+    margin-top: 0;
+    margin-bottom: 15px;
+}
+
+.food-page .food-resources p {
+    line-height: 1.6;
+    margin-bottom: 12px;
+}
+
+/* Project Analysis */
+.food-page .food-analysis {
+    width: 100%;
+    max-width: none;
+    margin: 30px 0;
+    padding: 30px;
+    text-align: left;
+}
+
+.food-page .food-analysis h2 {
+    text-align: center;
+    margin-top: 0;
+    margin-bottom: 30px;
+}
+
+.food-page .food-analysis h3 {
+    text-align: left;
+    margin-top: 30px;
+    margin-bottom: 15px;
+    font-size: 21px;
+}
+
+.food-page .food-analysis p {
+    text-align: left;
+    font-size: 16px;
+    line-height: 1.7;
+    margin-bottom: 16px;
+}
+
+/* Black text throughout page content */
+.food-page,
+.food-page h1,
+.food-page h2,
+.food-page h3,
+.food-page p,
+.food-page a,
+.food-page button,
+.food-page #label-container,
+.food-page #fruit-image {
+    color: #000000;
+}
+
+.food-page a {
+    text-decoration: underline;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 768px) {
+    .food-page .food-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .food-page .food-intro,
+    .food-page .food-classifier,
+    .food-page .food-video,
+    .food-page .food-resources,
+    .food-page .food-analysis {
+        padding: 20px;
+    }
   
 }
