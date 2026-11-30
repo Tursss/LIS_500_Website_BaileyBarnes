@@ -38,6 +38,34 @@
       fruit to recognize their distinguishing features.
       Give it a try and see if it can correctly identify your image!
     </p>
+ 
+    <div class="food-instructions">
+    
+        <h3>How-to</h3>
+    
+        <ol>
+            <li>
+                Grab your
+                <img src="Assets/AppleGraphic.png" 
+                     alt="apple" class="instruction-fruit">
+                and/or
+                <img src="Assets/BananaGraphic.png" 
+                     alt="banana" class="instruction-fruit">.
+            </li>
+    
+            <li>Ensure camera permissions are enabled in your browser settings.</li>
+    
+            <li>Select <strong>Start Camera</strong>.</li>
+    
+            <li>Place your 🍎 or 🍌 in front of your camera.</li>
+    
+            <li>View the model results below the camera panel.</li>
+    
+            <li>Click <strong>Stop Camera</strong> once you're done.</li>
+        </ol>
+    
+    </div>
+
   </section>
 
   <!-- Dual column content -->
@@ -45,9 +73,16 @@
 
     <!-- Left, AI Classifier -->
     <section class="food-classifier">
-        <button id="start-camera" type="button" onclick="init()">
-            Start Camera
-          </button>          
+        
+          <div class="camera-buttons">
+              <button id="start-camera" type="button" onclick="init()">
+                  Start Camera
+              </button>
+              <button id="stop-camera" type="button" onclick="stopCamera()" disabled>
+                  Stop Camera
+              </button>
+          </div>
+          
           <div id="webcam-container"></div>
           
           <h3>Your Fruit Is</h3>          
@@ -173,43 +208,93 @@
     // Link to the trained Teachable Machine model
     const URL = "https://teachablemachine.withgoogle.com/models/ER4uEtweU/";
 
-    let model, webcam, labelContainer, maxPredictions;
-
-    // Load the image model and setup the webcam
-    async function init() {
-        const modelURL = URL + "model.json";
-        const metadataURL = URL + "metadata.json";
-
-        // load the model and metadata
-        model = await tmImage.load(modelURL, metadataURL);
-        maxPredictions = model.getTotalClasses();
-
-        // Convenience function to setup a webcam
-        const flip = true;
-        webcam = new tmImage.Webcam(200, 200, flip);
-        await webcam.setup();
-        await webcam.play();
-        window.requestAnimationFrame(loop);
-
-        // append elements to the DOM
-        document.getElementById("webcam-container").appendChild(webcam.canvas);
-        labelContainer = document.getElementById("label-container");
-
-        for (let i = 0; i < maxPredictions; i++) {
-            labelContainer.appendChild(document.createElement("div"));
-        }
-    }
-
-    async function loop() {
-        webcam.update();
-        await predict();
-        window.requestAnimationFrame(loop);
-    }
+  let model, webcam, labelContainer, maxPredictions;
+  let cameraRunning = false;
+  let animationFrame;
+  let cameraSession = 0;
+  
+  // Start the camera and load the model
+  async function init() {
+  
+      const startButton = document.getElementById("start-camera");
+      const stopButton = document.getElementById("stop-camera");
+  
+      if (startButton.disabled) return;
+  
+      startButton.disabled = true;
+      const session = ++cameraSession;
+  
+      try {
+          const modelURL = URL + "model.json";
+          const metadataURL = URL + "metadata.json";
+  
+          model = model || await tmImage.load(modelURL, metadataURL);
+          maxPredictions = model.getTotalClasses();
+  
+          webcam = new tmImage.Webcam(200, 200, true);
+  
+          await webcam.setup();
+          await webcam.play();
+  
+          document.getElementById("webcam-container").replaceChildren(webcam.canvas);
+  
+          labelContainer = document.getElementById("label-container");
+          labelContainer.innerHTML = "";
+  
+          for (let i = 0; i < maxPredictions; i++) {
+              labelContainer.appendChild(document.createElement("div"));
+          }
+  
+          cameraRunning = true;
+          stopButton.disabled = false;
+  
+          animationFrame = window.requestAnimationFrame(() => loop(session));
+  
+      } catch (error) {
+          stopCamera();
+          alert("Unable to start camera. Please check your browser permissions.");
+          console.error(error);
+      }
+  }
+  
+  // Continuously update predictions
+  async function loop(session) {
+      if (!cameraRunning || session !== cameraSession) return;
+  
+      webcam.update();
+      await predict(session);
+  
+      if (cameraRunning && session === cameraSession) {
+          animationFrame = window.requestAnimationFrame(() => loop(session));
+      }
+  }
+  
+  // Stop the camera and clear results
+  function stopCamera() {
+  
+      cameraRunning = false;
+      cameraSession++;
+  
+      window.cancelAnimationFrame(animationFrame);
+  
+      if (webcam) {
+          webcam.stop();
+      }
+  
+      document.getElementById("webcam-container").innerHTML = "";
+      document.getElementById("label-container").innerHTML = "";
+      document.getElementById("fruit-image").innerHTML = "";
+  
+      document.getElementById("start-camera").disabled = false;
+      document.getElementById("stop-camera").disabled = true;
+  }
 
     // run the webcam image through the image model
     
-async function predict() {
+async function predict(session) {
     const prediction = await model.predict(webcam.canvas);
+
+    if (!cameraRunning || session !== cameraSession) return;
 
     // Display confidence percentages
     for (let i = 0; i < maxPredictions; i++) {
