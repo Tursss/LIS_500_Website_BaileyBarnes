@@ -73,7 +73,11 @@
 
     <!-- Left, AI Classifier -->
     <section class="food-classifier">
-        
+      
+<!-- Following peer review, I chose to address an issue where users had no option to disable the camera.
+Selecting Start Camera again left a static image of the previous camera view and open a new one.
+I added a Stop Camera button to resolve this issue and give users greater control over the application. -->
+      
           <div class="camera-buttons">
               <button id="start-camera" type="button" onclick="init()">
                   Start Camera
@@ -310,7 +314,8 @@ async function predict(session) {
         labelContainer.childNodes[i].textContent = classPrediction;
     }
 
-    // Find the prediction with the highest confidence
+    // I use the highest probability to determine which fruit graphic to display rather than displaying both 
+    // graphics simultaneously, to avoid confusion.
     const bestPrediction = prediction.reduce((best, current) =>
         current.probability > best.probability ? current : best
     );
@@ -318,7 +323,7 @@ async function predict(session) {
     const fruitImage = document.getElementById("fruit-image");
     const fruitName = bestPrediction.className.toLowerCase();
 
-    // Display the corresponding fruit image
+    // I chose to display a fruit graphic alongside the confidence scores to make for a more interactive experience.
     let imageHTML = "";
 
     if (bestPrediction.probability < 0.80) {
